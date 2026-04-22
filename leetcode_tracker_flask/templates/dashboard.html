@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📈 刷题仪表盘</h2>
+<div class="row">
+    <div class="col-lg-6">
+        <h5>难度分布</h5>
+        <div id="pieChart" style="height:400px;"></div>
+    </div>
+    <div class="col-lg-6">
+        <h5>每日刷题趋势</h5>
+        <div id="barChart" style="height:400px;"></div>
+    </div>
+</div>
+
+{% if pie_json %}
+<script>
+    const pieData = {{ pie_json | safe }};
+    const barData = {{ bar_json | safe }};
+    Plotly.newPlot('pieChart', pieData.data, pieData.layout);
+    Plotly.newPlot('barChart', barData.data, barData.layout);
+</script>
+{% else %}
+<p class="text-muted">还没有数据，赶紧去添加题目吧！</p >
+{% endif %}
+{% endblock %}

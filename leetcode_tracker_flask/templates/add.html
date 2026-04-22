@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>➕ 添加已刷LeetCode题目</h2>
+<form method="POST">
+    <div class="row g-3">
+        <div class="col-md-3"><input type="text" name="num" class="form-control" placeholder="题号（如 1）" required></div>
+        <div class="col-md-6"><input type="text" name="title" class="form-control" placeholder="题目标题" required></div>
+        <div class="col-md-3">
+            <select name="difficulty" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+    </div>
+    <div class="row g-3 mt-2">
+        <div class="col-md-6"><input type="text" name="tags" class="form-control" placeholder="标签（用逗号分隔）"></div>
+        <div class="col-md-3"><input type="date" name="date" class="form-control" value="{{ today }}" required></div>
+        <div class="col-md-3"><input type="number" name="time_spent" class="form-control" value="20" placeholder="耗时(分钟)" required></div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">✅ 确认添加</button>
+    <a href=" " class="btn btn-secondary mt-3">返回列表</a >
+</form>
+{% endblock %}
